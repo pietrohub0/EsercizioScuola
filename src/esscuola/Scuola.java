@@ -51,33 +51,48 @@ public class Scuola {
                         break;
                     }
 
-                    System.out.print("Classe (da 1 a 5): ");
-                    int classe = input.nextInt();
+                    int classe;
 
-                    if (classe < 1 || classe > 5) {
-                        System.out.println("Classe non valida. Inserimento annullato.");
-                        break;
-                    }
+                    do {
+                        System.out.print("Classe (da 1 a 5): ");
+                        classe = input.nextInt();
 
-                    System.out.print("Sezione (A, B, C, D): ");
-                    String sezione = input.next().toUpperCase();
+                        if (classe < 1 || classe > 5) {
+                            System.out.println("Classe non valida. Riprova.");
+                        }
 
-                    if (!sezione.equals("A") &&
-                        !sezione.equals("B") &&
-                        !sezione.equals("C") &&
-                        !sezione.equals("D")) {
+                    } while (classe < 1 || classe > 5);
 
-                        System.out.println("Sezione non valida. Inserimento annullato.");
-                        break;
-                    }
+                    String sezione;
 
-                    System.out.print("Anno certificato: ");
-                    int annoCertificato = input.nextInt();
+                    do {
+                        System.out.print("Sezione (A, B, C, D): ");
+                        sezione = input.next().toUpperCase();
 
-                    if (annoCertificato <= 2023) {
-                        System.out.println("Certificato non valido. Inserimento annullato.");
-                        break;
-                    }
+                        if (!sezione.equals("A") &&
+                            !sezione.equals("B") &&
+                            !sezione.equals("C") &&
+                            !sezione.equals("D")) {
+
+                            System.out.println("Sezione non valida. Riprova.");
+                        }
+
+                    } while (!sezione.equals("A") &&
+                             !sezione.equals("B") &&
+                             !sezione.equals("C") &&
+                             !sezione.equals("D"));
+
+                    int annoCertificato;
+
+                    do {
+                        System.out.print("Anno certificato: ");
+                        annoCertificato = input.nextInt();
+
+                        if (annoCertificato <= 2023) {
+                            System.out.println("Certificato scaduto. Inserire un certificato valido.");
+                        }
+
+                    } while (annoCertificato <= 2023);
 
                     input.nextLine();
 
@@ -198,13 +213,17 @@ public class Scuola {
                     System.out.print("Cognome socio: ");
                     String cognomeSocio = input.nextLine();
 
-                    System.out.print("Anno certificato: ");
-                    int annoCertificatoSocio = input.nextInt();
+                    int annoCertificatoSocio;
 
-                    if (annoCertificatoSocio <= 2023) {
-                        System.out.println("Certificato non valido. Inserimento annullato.");
-                        break;
-                    }
+                    do {
+                        System.out.print("Anno certificato: ");
+                        annoCertificatoSocio = input.nextInt();
+
+                        if (annoCertificatoSocio <= 2023) {
+                            System.out.println("Certificato scaduto. Inserire un certificato valido.");
+                        }
+
+                    } while (annoCertificatoSocio <= 2023);
 
                     input.nextLine();
 
