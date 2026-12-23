@@ -1,7 +1,10 @@
 package esscuola;
 
 public interface Certificato {
-	int getAnnoCertificato();
-	String getCognomeMedico();
-	boolean getCertificatoValido();
+
+    int getAnnoCertificato();
+
+    String getCognomeMedico();
+
+    boolean getCertificatoValido();
 }

@@ -5,159 +5,271 @@ import java.util.Scanner;
 
 public class Scuola {
 
-	public static void main(String[] args) {
-		Scanner input = new Scanner(System.in);
-		
-		ArrayList<Studente> studenti = new ArrayList<>();
-		ArrayList<Docente> docenti = new ArrayList<>();
-		ArrayList<SocioClub> soci = new ArrayList<>();
-		
-		int scelta;
-		
-		do {
-			System.out.println("======= SCUOLA PRIMARIA ========");
-			System.out.println("1) Inserisci studente");
-			System.out.println("2) Inserisci docente");
-			System.out.println("3) Inserisci socio club pallavolo");
-			System.out.println("4) Stampa studenti");
-			System.out.println("5) Stampa docenti");
-			System.out.println("6) Stampa soci club");
-			System.out.println("0) Chiudi");
-			System.out.println("Scelta: ");
-			scelta = input.nextInt();
-			input.nextLine();
-			
-			switch (scelta) {
-				case 1:
-					System.out.print("Nome: ");
-					String ns = input.nextLine();
-					
-					System.out.print("Cognome: ");
-					String cs = input.nextLine();  
-					int as;
-					do {
-						System.out.print("Anno Nascita: ");
-						as = input.nextInt();
-						if (2026 - as < 6 || 2026 - as > 13) {
-							System.out.println("Errore: lo studente deve avere un età compresa tra i 6 e i 13 anni. Rirpova!");
-						}
-					} while (2026 - as < 6 || 2026 - as > 13);
-					
-					int cl;
-					do {
-						System.out.print("Classe (1-5): ");
-						cl = input.nextInt();
-						if (cl < 1 || cl > 5) {
-							System.out.println("Errore: La classe deve essere tra la 1° e la 5°. Riprova!");
-						}
-					} while (cl < 1 || cl > 5);
-					
-					char sez;
-					do {
-						System.out.print("Sezione (A-D): ");
-						sez = input.next().charAt(0);
-						if (sez < 'A' || sez > 'D') {
-							System.out.println("Errore: La sezione deve essere tra la A e la D. Riprova!");
-						}
-					} while (sez < 'A' || sez > 'D');
-					
-					int acs;
-					do {
-						System.out.print("Anno certificato: ");
-						acs = input.nextInt();
-						input.nextLine();
-						if (acs < 2024) {
-							System.out.println("Errore: Certificato scaduto! deve essere del 2024 o dopo. Riprova!");
-						}
-					} while(acs < 2024);
-					
-					System.out.print("Cognome medico: ");
-					String ms = input.nextLine();
-					
-					Studente s = new Studente(ns, cs, as, cl, sez, acs, ms);
-			
-					System.out.println("Studente inserito con successo! Matricola: " + s.getMatricola());
-					
-					studenti.add(s);
-					break;
-					
-				case 2:
-					System.out.print("Nome: ");
-					String nd = input.nextLine();
-					
-					System.out.print("Cognome: ");
-					String cd = input.nextLine();
-					
-					int ad;
-					do {
-						System.out.print("Anno di nascita: ");
-						ad = input.nextInt();
-						input.nextLine();
-						if (2026 - ad < 22 || 2026 - ad > 67) {
-							System.out.println("Errore: Il docente deve avere un età compresa tra i 30 e i 60 anni. Rirpova!");
-						}
-					} while (2026 - ad < 22 || 2026 - ad > 67);
-					
-					String mat;
-					do {
-						System.out.print("Materia: ");
-						mat = input.nextLine();
-						if(!Docente.MateriaValida(mat)) {
-							System.out.println("Materia non valida per la primaria. Riprova!");
-						}
-					} while (!Docente.MateriaValida(mat));
-					
-					Docente d = new Docente(nd, cd, ad, mat);
-					
-					System.out.println("Docente inserito con successo!");
-					
-					docenti.add(d);
-					break;
-					
-				case 3:
-					System.out.print("Nome: ");
-					String nso = input.nextLine();
-					
-					System.out.print("Cognome: ");
-					String cso = input.nextLine();
-					
-					System.out.print("Anno certificato: ");
-					int acso = input.nextInt();
-					input.nextLine();
-					
-					System.out.print("Cognome medico: ");
-					String mso = input.nextLine();
-					
-					SocioClub so = new SocioClub(nso, cso, acso, mso);
-						System.out.println("Socio inserito con successo!");
-					
-					soci.add(so);
-					break;
-					
-				case 4:
-					System.out.println("======== STUDENTI =======");
-					for (int i = 0; i < studenti.size(); i++ ) {
-						System.out.println(studenti.get(i));
-					}
-					break;
-				
-				case 5: 
-					System.out.println("======= DOCENTI ========");
-					for (int i = 0; i < docenti.size(); i++) {
-						System.out.println(docenti.get(i));
-					}
-					break;
-					
-				case 6: 
-					System.out.println("======= SOCI CLUB ========");
-					for (int i = 0; i < soci.size(); i++) {
-						System.out.println(soci.get(i));
-					}
-					break;
-			}
-		} while (scelta != 0);
-		
-		System.out.println("Programma chiuso!");
-	}
+    public static void main(String[] args) {
 
+        Scanner input = new Scanner(System.in);
+
+        ArrayList<Studente> studenti = new ArrayList<>();
+        ArrayList<Docente> docenti = new ArrayList<>();
+        ArrayList<SocioClub> soci = new ArrayList<>();
+
+        int scelta;
+
+        do {
+
+            System.out.println("\n--- MENU SCUOLA ---");
+            System.out.println("1. Inserisci studente");
+            System.out.println("2. Inserisci docente");
+            System.out.println("3. Inserisci socio club");
+            System.out.println("4. Visualizza studenti");
+            System.out.println("5. Visualizza docenti");
+            System.out.println("6. Visualizza soci club");
+            System.out.println("0. Esci");
+            System.out.print("Scelta: ");
+
+            scelta = input.nextInt();
+
+            switch (scelta) {
+
+                case 1:
+
+                    input.nextLine();
+
+                    System.out.print("Nome studente: ");
+                    String nome = input.nextLine();
+
+                    System.out.print("Cognome studente: ");
+                    String cognome = input.nextLine();
+
+                    System.out.print("Anno di nascita: ");
+                    int anno = input.nextInt();
+
+                    int eta = 2026 - anno;
+
+                    if (eta < 6 || eta > 13) {
+                        System.out.println("Età non valida. Inserimento annullato.");
+                        break;
+                    }
+
+                    System.out.print("Classe (da 1 a 5): ");
+                    int classe = input.nextInt();
+
+                    if (classe < 1 || classe > 5) {
+                        System.out.println("Classe non valida. Inserimento annullato.");
+                        break;
+                    }
+
+                    System.out.print("Sezione (A, B, C, D): ");
+                    String sezione = input.next().toUpperCase();
+
+                    if (!sezione.equals("A") &&
+                        !sezione.equals("B") &&
+                        !sezione.equals("C") &&
+                        !sezione.equals("D")) {
+
+                        System.out.println("Sezione non valida. Inserimento annullato.");
+                        break;
+                    }
+
+                    System.out.print("Anno certificato: ");
+                    int annoCertificato = input.nextInt();
+
+                    if (annoCertificato <= 2023) {
+                        System.out.println("Certificato non valido. Inserimento annullato.");
+                        break;
+                    }
+
+                    input.nextLine();
+
+                    System.out.print("Cognome medico: ");
+                    String medico = input.nextLine();
+
+                    Studente s = new Studente(nome, cognome, anno, classe, sezione, annoCertificato, medico);
+
+                    studenti.add(s);
+
+                    System.out.println("Studente inserito correttamente.");
+
+                    break;
+
+                case 2:
+
+                    input.nextLine();
+
+                    System.out.print("Nome docente: ");
+                    String nomeDocente = input.nextLine();
+
+                    System.out.print("Cognome docente: ");
+                    String cognomeDocente = input.nextLine();
+
+                    System.out.print("Anno di nascita: ");
+                    int annoDocente = input.nextInt();
+
+                    int etaDocente = 2026 - annoDocente;
+
+                    if (etaDocente < 30 || etaDocente > 60) {
+                        System.out.println("Età non valida. Inserimento annullato.");
+                        break;
+                    }
+
+                    System.out.println("\n--- MATERIE ---");
+                    System.out.println("1. Italiano");
+                    System.out.println("2. Matematica");
+                    System.out.println("3. Scienze");
+                    System.out.println("4. Storia");
+                    System.out.println("5. Geografia");
+                    System.out.println("6. Educazione Fisica");
+                    System.out.println("7. Inglese");
+                    System.out.println("8. Religione");
+                    System.out.println("9. Musica");
+                    System.out.println("10. Arte");
+
+                    System.out.print("Scegli materia: ");
+                    int sceltaMateria = input.nextInt();
+
+                    String mat = "";
+
+                    switch (sceltaMateria) {
+
+                        case 1:
+                            mat = "Italiano";
+                            break;
+
+                        case 2:
+                            mat = "Matematica";
+                            break;
+
+                        case 3:
+                            mat = "Scienze";
+                            break;
+
+                        case 4:
+                            mat = "Storia";
+                            break;
+
+                        case 5:
+                            mat = "Geografia";
+                            break;
+
+                        case 6:
+                            mat = "Educazione Fisica";
+                            break;
+
+                        case 7:
+                            mat = "Inglese";
+                            break;
+
+                        case 8:
+                            mat = "Religione";
+                            break;
+
+                        case 9:
+                            mat = "Musica";
+                            break;
+
+                        case 10:
+                            mat = "Arte";
+                            break;
+
+                        default:
+                            System.out.println("Materia non valida.");
+                            break;
+                    }
+
+                    if (mat.equals("")) {
+                        break;
+                    }
+
+                    Docente d = new Docente(nomeDocente, cognomeDocente, annoDocente, mat);
+
+                    docenti.add(d);
+
+                    System.out.println("Docente inserito correttamente.");
+
+                    break;
+
+                case 3:
+
+                    input.nextLine();
+
+                    System.out.print("Nome socio: ");
+                    String nomeSocio = input.nextLine();
+
+                    System.out.print("Cognome socio: ");
+                    String cognomeSocio = input.nextLine();
+
+                    System.out.print("Anno certificato: ");
+                    int annoCertificatoSocio = input.nextInt();
+
+                    if (annoCertificatoSocio <= 2023) {
+                        System.out.println("Certificato non valido. Inserimento annullato.");
+                        break;
+                    }
+
+                    input.nextLine();
+
+                    System.out.print("Cognome medico: ");
+                    String medicoSocio = input.nextLine();
+
+                    SocioClub socio = new SocioClub(nomeSocio, cognomeSocio, annoCertificatoSocio, medicoSocio);
+
+                    soci.add(socio);
+
+                    System.out.println("Socio inserito correttamente.");
+
+                    break;
+
+                case 4:
+
+                    if (studenti.isEmpty()) {
+                        System.out.println("Nessuno studente inserito.");
+                    } else {
+                        for (Studente studente : studenti) {
+                            System.out.println(studente);
+                        }
+                    }
+
+                    break;
+
+                case 5:
+
+                    if (docenti.isEmpty()) {
+                        System.out.println("Nessun docente inserito.");
+                    } else {
+                        for (Docente docente : docenti) {
+                            System.out.println(docente);
+                        }
+                    }
+
+                    break;
+
+                case 6:
+
+                    if (soci.isEmpty()) {
+                        System.out.println("Nessun socio club inserito.");
+                    } else {
+                        for (SocioClub socioClub : soci) {
+                            System.out.println(socioClub);
+                        }
+                    }
+
+                    break;
+
+                case 0:
+
+                    System.out.println("Programma terminato.");
+
+                    break;
+
+                default:
+
+                    System.out.println("Scelta non valida.");
+
+                    break;
+            }
+
+        } while (scelta != 0);
+
+        input.close();
+    }
 }
